@@ -1,0 +1,41 @@
+ {% extends 'base.html' %}
+ {% block content %}
+ 
+     <h2>To-Do List</h2>
+
+    <!-- Add new task -->
+    <form method="POST">
+        {% csrf_token %}
+        
+                <div class="input-group justify-content-center">
+        <input type="text" name="title" placeholder="Add a new task..." required>
+        <button type="submit" name="add_task">Add</button>
+        </div>
+    </form>
+
+    <!-- Task list -->
+    <ul>
+        {% for task in tasks %}
+        <li id="task-{{ task.slug }}">
+            <form method="POST" class="task-form" style="display:flex; align-items:center; gap:10px;">
+                {% csrf_token %}
+                    <input type="hidden" name="slug" value="{{ task.slug }}">
+                    <input type="text" name="new_title" value="{{ task.title }}" class="edit-input" readonly>
+                
+                
+
+                   <div class="btn-group">
+                    <button type="button" class="action-btn edit-btn">Edit</button>
+                    <button type="submit" name="edit_task" class="action-btn save-btn hidden">Save</button>
+                    <a href="{% url 'delete_task' task.slug %}" class="action-btn delete-btn">X</a>
+                </div>
+            </form>
+
+        </li>
+        {% empty %}
+        <p>No tasks yet — add one above!</p>
+        {% endfor %}
+    </ul>
+
+
+{% endblock %}
